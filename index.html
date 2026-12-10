@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sharp Cuts Barbershop — Walk-Ins Only</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo">SHARP<span>CUTS</span></a>
+      <nav>
+        <a href="#services">Prices</a>
+        <a href="#gallery">Cuts</a>
+        <a href="#location">Location & Hours</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section with Live Queue Status -->
+  <section class="hero">
+    <div class="container">
+      <div id="live-status" class="status-badge">
+        <span class="dot"></span> Checking live chair status...
+      </div>
+      <h1>Fresh Fades. Classic Cuts.<br><span>No Appointment Needed.</span></h1>
+      <p class="subtitle">Check the live wait time above and walk right in. Quality grooming, sharp lines, and cold drinks while you wait.</p>
+      <div class="hero-buttons">
+        <a href="#location" class="btn btn-primary">Get Directions</a>
+        <a href="#services" class="btn btn-secondary">View Price List</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services & Pricing -->
+  <section id="services" class="section">
+    <div class="container">
+      <h2 class="section-title">Services & <span>Prices</span></h2>
+      <p class="section-subtitle">100% Walk-In Only • Cash & Payconiq Accepted</p>
+
+      <div class="price-list">
+        <div class="price-item">
+          <div>
+            <h3>Regular Haircut / Skin Fade</h3>
+            <p>Precision scissor or clipper cut, razor neck shave, and styling.</p>
+          </div>
+          <span class="price">€25</span>
+        </div>
+
+        <div class="price-item">
+          <div>
+            <h3>Haircut + Beard Trim</h3>
+            <p>Full haircut paired with beard shaping, lineup, and beard oil.</p>
+          </div>
+          <span class="price">€35</span>
+        </div>
+
+        <div class="price-item">
+          <div>
+            <h3>The Full VIP Treatment</h3>
+            <p>Haircut, hot-towel straight-razor beard shave, and facial refresh.</p>
+          </div>
+          <span class="price">€45</span>
+        </div>
+
+        <div class="price-item">
+          <div>
+            <h3>Beard Trim & Lineup Only</h3>
+            <p>Clean razor edge-up, length trim, and conditioning finish.</p>
+          </div>
+          <span class="price">€15</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Gallery -->
+  <section id="gallery" class="section section-dark">
+    <div class="container">
+      <h2 class="section-title">Recent <span>Work</span></h2>
+      <p class="section-subtitle">Follow us on Instagram @sharpcuts_barber</p>
+      <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=80" alt="Skin fade haircut">
+        <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=80" alt="Beard trim">
+        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80" alt="Barbershop chair">
+        <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=600&q=80" alt="Classic cut">
+      </div>
+    </div>
+  </section>
+
+  <!-- Hours & Google Map -->
+  <section id="location" class="section">
+    <div class="container location-grid">
+      <div class="info-box">
+        <h2 class="section-title" style="text-align:left;">Visit <span>The Shop</span></h2>
+        <p><strong>Address:</strong> Grote Markt 12, 1000 Brussel (Update with real address)</p>
+        <p><strong>Phone / WhatsApp:</strong> +32 470 00 00 00</p>
+
+        <h3 style="margin-top:24px; margin-bottom:10px; color:#d4af37;">Opening Hours</h3>
+        <ul class="hours-list">
+          <li><span>Monday</span> <span>Closed</span></li>
+          <li><span>Tuesday – Friday</span> <span>09:30 – 19:00</span></li>
+          <li><span>Saturday</span> <span>09:00 – 18:00</span></li>
+          <li><span>Sunday</span> <span>Closed</span></li>
+        </ul>
+      </div>
+
+      <div class="map-box">
+        <!-- Replace src with his real Google Maps Embed link -->
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2519.222916634136!2d4.3498!3d50.8467!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTDCsDUwJzQ4LjEiTiA0wrAyMCc1OS4zIkU!5e0!3m2!1sen!2sbe!4v1700000000000" 
+          width="100%" height="320" style="border:0; border-radius:12px;" allowfullscreen="" loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Sharp Cuts Barbershop • Walk-Ins Only</p>
+    </div>
+  </footer>
+
+  <!-- Supabase Live Wait-Time Script -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = 'https://hvomatqdeqrqxkhsmvtd.supabase.co';
+    const SUPABASE_KEY = 'YOUR_PUBLISHABLE_KEY';
+    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    async function loadStatus() {
+      const badge = document.getElementById('live-status');
+      const { data, error } = await db
+        .from('status')
+        .select('waiting')
+        .eq('id', 1)
+        .single();
+
+      if (error || !data) {
+        badge.innerHTML = '🟢 Walk-Ins Welcome Today';
+        return;
+      }
+
+      const states = {
+        0: { text: '🟢 NO WAIT — Walk Right In!', bg: 'rgba(22, 163, 74, 0.2)', border: '#16a34a', color: '#4ade80' },
+        1: { text: '🟡 ~15 MIN WAIT (1–2 Ahead)', bg: 'rgba(202, 138, 4, 0.2)', border: '#ca8a04', color: '#facc15' },
+        2: { text: '🟠 ~30 MIN WAIT (3–4 Ahead)', bg: 'rgba(234, 88, 12, 0.2)', border: '#ea580c', color: '#fb923c' },
+        3: { text: '🔴 BUSY — 45+ Min Wait', bg: 'rgba(220, 38, 38, 0.2)', border: '#dc2626', color: '#f87171' }
+      };
+
+      const current = states[data.waiting] || states[0];
+      badge.textContent = current.text;
+      badge.style.backgroundColor = current.bg;
+      badge.style.borderColor = current.border;
+      badge.style.color = current.color;
+    }
+
+    loadStatus();
+    // Auto-refresh wait time every 30 seconds
+    setInterval(loadStatus, 30000);
+  </script>
+</body>
+</html>
