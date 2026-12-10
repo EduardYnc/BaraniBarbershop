@@ -1,11 +1,14 @@
 :root {
-  --bg-dark: #0a0a0a;
-  --bg-card: #161618;
-  --gold: #d4af37;
-  --gold-hover: #e5c158;
-  --text-main: #f4f4f5;
-  --text-muted: #a1a1aa;
-  --border: #27272a;
+  --bg-black: #090909;
+  --bg-card: #12110f;
+  --parchment: #e8dcc4;      /* Perkament-crème uit de linten in zijn logo */
+  --gold: #c9a24b;           /* Antiek goud uit het speelkaart-kader */
+  --gold-bright: #e3be68;
+  --crimson: #b91c1c;        /* Rood uit de barber pole & harten */
+  --royal-blue: #1d4ed8;     /* Blauw uit de barber pole */
+  --text-light: #f5f0e6;
+  --text-muted: #a89f91;
+  --border-gold: rgba(201, 162, 75, 0.35);
 }
 
 * {
@@ -19,26 +22,50 @@ html {
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-color: var(--bg-dark);
-  color: var(--text-main);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--bg-black);
+  color: var(--text-light);
   line-height: 1.6;
+  background-image: radial-gradient(rgba(201, 162, 75, 0.06) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+h1, h2, h3, .logo-title, .card-corner, .price {
+  font-family: 'Cinzel', serif;
 }
 
 .container {
-  max-width: 1000px;
+  max-width: 1020px;
   margin: 0 auto;
   padding: 0 20px;
 }
 
+/* Klassieke Barber Pole Accentlijn */
+.barber-stripe {
+  height: 6px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--crimson),
+    var(--crimson) 14px,
+    var(--parchment) 14px,
+    var(--parchment) 28px,
+    var(--royal-blue) 28px,
+    var(--royal-blue) 42px,
+    var(--parchment) 42px,
+    var(--parchment) 56px
+  );
+}
+
 /* Navbar */
 .navbar {
-  background: rgba(10, 10, 10, 0.95);
-  border-bottom: 1px solid var(--border);
+  background: rgba(9, 9, 9, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-gold);
   position: sticky;
   top: 0;
   z-index: 100;
-  padding: 14px 0;
+  padding: 12px 0;
 }
 
 .nav-content {
@@ -50,94 +77,144 @@ body {
 .logo {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 19px;
-  font-weight: 800;
-  color: #fff;
+  gap: 12px;
   text-decoration: none;
-  letter-spacing: 0.5px;
 }
 
 .nav-logo {
-  width: 36px;
-  height: 36px;
+  width: 42px;
+  height: 42px;
   border-radius: 8px;
   object-fit: cover;
-  border: 1px solid var(--gold);
+  border: 1.5px solid var(--gold);
 }
 
-.logo span {
+.logo-title {
+  display: block;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--parchment);
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.logo-sub {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 3px;
   color: var(--gold);
+  font-weight: 700;
 }
 
 nav a {
-  color: var(--text-muted);
+  color: var(--parchment);
   text-decoration: none;
-  margin-left: 18px;
+  margin-left: 22px;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
 }
 
 nav a:hover {
-  color: var(--gold);
+  color: var(--gold-bright);
 }
 
-/* Hero Section */
+/* Hero Speelkaart Kader */
 .hero {
-  padding: 55px 0 65px;
+  padding: 45px 0 60px;
+}
+
+.playing-card-hero {
+  position: relative;
+  background: linear-gradient(165deg, #161411 0%, #0b0a09 100%);
+  border: 2px solid var(--gold);
+  border-radius: 22px;
+  padding: 55px 28px;
   text-align: center;
-  background: radial-gradient(circle at top, #241e12 0%, var(--bg-dark) 72%);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), inset 0 0 0 6px #0b0a09, inset 0 0 0 7px rgba(201, 162, 75, 0.35);
+}
+
+/* Speelkaart Hoekjes ("K") */
+.card-corner {
+  position: absolute;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--parchment);
+  user-select: none;
+}
+
+.card-corner span {
+  font-size: 18px;
+}
+
+.top-left { top: 18px; left: 22px; }
+.top-right { top: 18px; right: 22px; color: var(--crimson); }
+.bottom-left { bottom: 18px; left: 22px; transform: rotate(180deg); color: var(--crimson); }
+.bottom-right { bottom: 18px; right: 22px; transform: rotate(180deg); }
+
+.status-badge {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1.5px solid #22c55e;
+  background: rgba(22, 163, 74, 0.18);
+  color: #86efac;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 24px;
+  letter-spacing: 0.3px;
+}
+
+.logo-frame {
+  width: 165px;
+  height: 165px;
+  margin: 0 auto 20px;
+  padding: 6px;
+  border-radius: 20px;
+  border: 2px solid var(--gold);
+  background: #000;
+  box-shadow: 0 12px 35px rgba(201, 162, 75, 0.25);
 }
 
 .hero-logo {
-  width: 140px;
-  height: 140px;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  border-radius: 18px;
-  border: 2px solid var(--gold);
-  box-shadow: 0 12px 35px rgba(212, 175, 55, 0.22);
-  margin: 0 auto 18px;
-  display: block;
+  border-radius: 14px;
 }
 
-.rating-pill {
+/* Perkament Lint (zoals de "BANDIDO" banner in het logo) */
+.ribbon-tag {
   display: inline-block;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--gold);
-  background: rgba(212, 175, 55, 0.12);
-  border: 1px solid rgba(212, 175, 55, 0.35);
-  padding: 5px 14px;
-  border-radius: 999px;
-  margin-bottom: 16px;
-}
-
-.status-badge {
-  display: block;
-  width: fit-content;
-  margin: 0 auto 24px;
-  padding: 11px 22px;
-  border-radius: 999px;
-  border: 1px solid #16a34a;
-  background: rgba(22, 163, 74, 0.15);
-  color: #4ade80;
-  font-weight: 700;
-  font-size: 15px;
+  background: var(--parchment);
+  color: #14110c;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  padding: 5px 18px;
+  border-radius: 4px;
+  border: 1px solid var(--gold);
+  margin-bottom: 18px;
 }
 
 .hero h1 {
-  font-size: clamp(30px, 5vw, 48px);
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 900;
   line-height: 1.15;
-  margin-bottom: 16px;
+  color: var(--parchment);
+  margin-bottom: 14px;
+  letter-spacing: 1px;
 }
 
 .hero h1 span {
-  color: var(--gold);
+  color: var(--gold-bright);
 }
 
 .subtitle {
   color: var(--text-muted);
-  max-width: 560px;
+  max-width: 540px;
   margin: 0 auto 30px;
   font-size: 16px;
 }
@@ -155,98 +232,161 @@ nav a:hover {
   font-weight: 700;
   text-decoration: none;
   font-size: 15px;
+  transition: transform 0.15s, background 0.2s;
 }
 
-.btn-primary {
-  background: var(--gold);
-  color: #000;
+.btn:hover {
+  transform: translateY(-2px);
 }
 
-.btn-primary:hover {
-  background: var(--gold-hover);
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  color: #0b0a09;
+  box-shadow: 0 6px 20px rgba(201, 162, 75, 0.3);
 }
 
-.btn-secondary {
-  border: 1px solid var(--border);
-  color: #fff;
-  background: var(--bg-card);
+.btn-parchment {
+  background: transparent;
+  color: var(--parchment);
+  border: 1.5px solid var(--parchment);
 }
 
-/* Sections */
+.btn-parchment:hover {
+  background: rgba(232, 220, 196, 0.1);
+}
+
+/* Secties */
 .section {
-  padding: 65px 0;
+  padding: 70px 0;
 }
 
 .section-dark {
-  background-color: #121214;
+  background-color: #0e0d0b;
+  border-top: 1px solid var(--border-gold);
+  border-bottom: 1px solid var(--border-gold);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.ornament {
+  display: block;
+  color: var(--gold);
+  letter-spacing: 6px;
+  font-size: 14px;
+  margin-bottom: 6px;
 }
 
 .section-title {
-  text-align: center;
-  font-size: 30px;
-  margin-bottom: 8px;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--parchment);
+  letter-spacing: 1px;
 }
 
 .section-title span {
-  color: var(--gold);
+  color: var(--gold-bright);
 }
 
 .section-subtitle {
-  text-align: center;
   color: var(--text-muted);
-  margin-bottom: 38px;
+  margin-top: 6px;
 }
 
-/* Price List */
-.price-list {
-  display: grid;
-  gap: 14px;
+/* Tarieven Menu Kaart */
+.menu-board {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-gold);
+  border-radius: 16px;
+  padding: 16px 28px;
 }
 
 .price-item {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  padding: 20px 24px;
-  border-radius: 12px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  padding: 22px 0;
+  border-bottom: 1px dashed rgba(201, 162, 75, 0.25);
   gap: 16px;
 }
 
-.price-item h3 {
-  font-size: 18px;
+.price-item:last-child {
+  border-bottom: none;
+}
+
+.service-info h3 {
+  font-size: 19px;
+  color: var(--parchment);
   margin-bottom: 4px;
 }
 
-.price-item p {
-  color: var(--text-muted);
+.service-info p {
   font-size: 14px;
+  color: var(--text-muted);
+}
+
+.popular-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: var(--crimson);
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-bottom: 6px;
 }
 
 .price {
-  font-size: 24px;
-  font-weight: 800;
-  color: var(--gold);
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--gold-bright);
   white-space: nowrap;
 }
 
-/* Gallery */
+/* Galerij */
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
+  gap: 18px;
 }
 
-.gallery-grid img {
+.photo-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid var(--border-gold);
+  background: #000;
+}
+
+.photo-card img {
   width: 100%;
-  height: 260px;
+  height: 270px;
   object-fit: cover;
-  border-radius: 12px;
-  border: 1px solid var(--border);
+  display: block;
+  transition: transform 0.35s ease;
 }
 
-/* Location & Hours */
+.photo-card:hover img {
+  transform: scale(1.05);
+}
+
+.photo-card span {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: rgba(9, 9, 9, 0.85);
+  color: var(--parchment);
+  border: 1px solid var(--gold);
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Locatie & Uren */
 .location-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -254,13 +394,30 @@ nav a:hover {
   align-items: center;
 }
 
-.info-box p {
-  margin-bottom: 10px;
-  color: var(--text-muted);
+.info-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-gold);
+  border-radius: 16px;
+  padding: 28px;
 }
 
-.info-box strong {
-  color: #fff;
+.address-line {
+  margin-top: 12px;
+  color: var(--parchment);
+  font-size: 15px;
+}
+
+.address-line a {
+  color: var(--gold-bright);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.hours-heading {
+  font-size: 15px;
+  color: var(--gold);
+  letter-spacing: 1.5px;
+  margin: 24px 0 12px;
 }
 
 .hours-list {
@@ -271,18 +428,33 @@ nav a:hover {
   display: flex;
   justify-content: space-between;
   padding: 8px 0;
-  border-bottom: 1px solid var(--border);
-  color: var(--text-muted);
-}
-
-footer {
-  text-align: center;
-  padding: 28px 0;
-  border-top: 1px solid var(--border);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   color: var(--text-muted);
   font-size: 14px;
 }
 
+.hours-list li.closed-day span:last-child {
+  color: #f87171;
+  font-weight: 700;
+}
+
+.map-frame {
+  border: 2px solid var(--gold);
+  border-radius: 14px;
+  padding: 6px;
+  background: var(--bg-card);
+}
+
+footer {
+  text-align: center;
+  padding: 26px 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
 @media (max-width: 600px) {
   nav { display: none; }
+  .card-corner { font-size: 17px; }
+  .playing-card-hero { padding: 48px 18px; }
 }
